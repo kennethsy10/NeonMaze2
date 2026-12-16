@@ -1,0 +1,104 @@
+.arcade-landscape {
+  --skyline: 66%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #060415;
+}
+.arcade-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--skyline);
+  background: url('/images/arcade-city.webp') center bottom / 100% 100% no-repeat;
+}
+.meteor {
+  position: absolute;
+  width: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, #dec2ff, #e879fd94 14%, transparent 100%);
+  opacity: 0;
+  rotate: -24deg;
+  top: 5%;
+  left: 52%;
+  animation: meteor 10s ease-in infinite 2s;
+}
+.meteor-b { top: 21%; left: 100%; animation-delay: 7s; animation-duration: 15s; }
+@keyframes meteor { 0% { opacity: 0; } 4% { opacity: .65; } 10%, 100% { opacity: 0; transform: translateX(-240%); } }
+.grid-floor {
+  position: absolute;
+  inset: var(--skyline) 0 0;
+  perspective: 29vh;
+  perspective-origin: 50% 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 90% at 32% 0, #5826b66b, transparent),
+    radial-gradient(ellipse 80% 95% at 88% 0, #ac126e66, transparent),
+    linear-gradient(#250f4b, #100b2d 22%, #07051b);
+}
+.grid-floor > div {
+  position: absolute;
+  inset: -3vh 0 0;
+  transform-origin: center top;
+  transform: rotateX(72deg);
+  background:
+    linear-gradient(to right, #5e50fd 1px, transparent 1px),
+    linear-gradient(to bottom, #bf45fb 1px, transparent 1px);
+  background-size: 3vw 3vh;
+  animation: grid-sweep 5s linear infinite;
+  opacity: .53;
+}
+@keyframes grid-sweep {
+  from { transform: rotateX(72deg) translateY(0); }
+  to { transform: rotateX(72deg) translateY(3vh); }
+}
+.grid-floor::before {
+  position: absolute;
+  content: '';
+  top: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 1;
+  background: linear-gradient(90deg, #00d5f5, #4e88ff 25%, #fd6cff 58%, #965cff);
+  box-shadow: 0 0 6px #f900ff, 0 0 19px 2px #6500ff;
+}
+.landscape-shading {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #040413bf, #05041855 21%, #08041e2b 52%, #08072069 65%, #08061e11 66%, #070616de 100%),
+    radial-gradient(ellipse 68% 82% at 53% 42%, transparent 55%, #05031891);
+}
+.neon-logo { position: relative; width: 100%; container-type: inline-size; }
+.neon-logo svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 0 #0d0528) drop-shadow(-8px 0 23px #00d9ff48) drop-shadow(12px 0 26px #ff00d042);
+}
+.logo-caption {
+  margin: 1.6cqw auto 0;
+  font: italic 800 3.05cqw/1.25 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: .265em;
+  gap: 3cqw;
+  color: #fcf8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 9px #a992ffc4;
+}
+.logo-caption i { position: relative; height: 1.95cqw; transform: skewX(-29deg); width: 12.5%; color: #04ebff; }
+.logo-caption i:last-child { color: #ff269d; transform: skewX(-29deg) scaleX(-1); }
+.logo-caption i::before, .logo-caption i::after { content: ''; position: absolute; right: 0; }
+.logo-caption i::before { top: 38%; height: 24%; width: 100%; background: linear-gradient(90deg, transparent, currentColor); }
+.logo-caption i::after { height: 100%; width: 1cqw; background: currentColor; box-shadow: -1.65cqw 0 0 currentColor, -3.3cqw 0 0 currentColor; }
+@media (max-width: 860px) {
+  .arcade-landscape { --skyline: clamp(260px, 77vw, 360px); }
+  .arcade-sky { background-size: cover; }
+  .grid-floor > div { background-size: 6vw 3vh; }
+  .landscape-shading { background: linear-gradient(#03041394, #06042538 20%, transparent var(--skyline), #080720b0 62%, #070618df); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

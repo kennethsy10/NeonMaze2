@@ -1,0 +1,50 @@
+.rankings-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 2px 0 20px; }
+.rankings-heading h3 { font: 800 clamp(15px,2vw,20px)/1.3 var(--font-display); color: #f0f5ff; }
+.rankings-heading p { margin-top: 7px; color: #a8b2cf; font: 12px/1.3 var(--font-mono); }
+.your-rank { color: #b5bdd8; font: 12px var(--font-mono); text-align: right; flex-shrink: 0; }
+.your-rank strong { display: block; color: #ffe965; font: 900 27px var(--font-display); margin-top: 5px; text-shadow: 0 0 16px #fee44055; }
+.rankings-tabs { display: flex; gap: 20px; border-bottom: 1px solid #303653; margin-bottom: 4px; }
+.rankings-tabs button { padding: 12px 2px; color: #a8b7cd; border-bottom: 2px solid transparent; font: 700 12px var(--font-display); }
+.rankings-tabs button[aria-selected=true] { color: #00f5d4; border-color: #00f5d4; }
+.rankings-table { border-collapse: collapse; width: 100%; text-align: left; white-space: nowrap; }
+.rankings-table th { color: #a1afc9; text-transform: uppercase; letter-spacing: .1em; font: 11px var(--font-mono); padding: 17px 10px 10px; }
+.rankings-table td { border-bottom: 1px solid #262b43; padding: 13px 10px; }
+.rankings-table tr[data-you=true] td { background: #00f5d409; border-color: #297c7566; }
+.rank-position { display: flex; align-items: center; gap: 5px; color: #b3c0df; font: 800 15px var(--font-display); }
+.place-1 { color: #fee440; }.place-2 { color: #d9e6fa; }.place-3 { color: #ffac65; }
+.rank-player { display: flex; align-items: center; gap: 12px; }
+.rank-player .runner-sprite { width: 43px; image-rendering: auto; }
+.rank-player strong { font: 800 13px var(--font-display); }
+.rank-player p { font: 11px var(--font-mono); color: #aab5d3; margin-top: 5px; }
+.you-label { margin-left: 9px; font: 10px var(--font-mono); color: #4afde1; }
+.rank-level { font: 800 13px var(--font-display); color: #b5d2ff; }
+.rank-score { text-align: right; color: #fff18c; font: 800 17px var(--font-display); }
+.rankings-table th:last-child { text-align: right; }
+.rankings-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 19px; color: #9dabc6; font: 12px/1.4 var(--font-mono); }
+.rankings-note svg { flex-shrink: 0; color: #6cd7c0; margin-top: 2px; }
+.run-history { margin-top: 12px; }
+.run-history li { display: flex; align-items: center; gap: 15px; padding: 12px 6px; border-bottom: 1px solid #29304a; }
+.run-history .runner-sprite { width: 43px; }
+.run-history strong { color: #56f9da; font: 800 17px var(--font-display); }
+.run-history p { margin-top: 5px; font: 12px var(--font-mono); color: #bec5e3; }
+.run-history time { margin-left: auto; color: #929fbd; font: 11px var(--font-mono); }
+.empty-history { padding: 45px 0; text-align: center; color: #b1bfda; font: 15px var(--font-body); }
+@media (max-width: 600px) {
+  .rankings-heading { margin-bottom: 10px; }
+  .rankings-heading p { font-size: 10px; }
+  .rankings-tabs { gap: 14px; }
+  .rankings-tabs button { font-size: 10px; }
+  .rankings-table th { font-size: 9px; letter-spacing: 0; padding-inline: 5px; }
+  .rankings-table td { padding: 11px 5px; }
+  .rank-position { font-size: 11px; gap: 3px; }
+  .rank-position svg { width: 12px; }
+  .rank-player { gap: 5px; white-space: normal; overflow-wrap: anywhere; }
+  .rank-player .runner-sprite { display: none; }
+  .rank-player strong { font-size: 10px; }
+  .rank-player p { font-size: 10px; }
+  .rank-level { font-size: 11px; }
+  .rank-score { font-size: 12px; }
+  .you-label { display: block; margin: 4px 0 0; }
+  .rankings-note { font-size: 10px; }
+  .run-history { gap: 7px; }.run-history time { display: none; }
+}

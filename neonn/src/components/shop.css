@@ -1,0 +1,55 @@
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+}
+.shop-runners {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shop-runners button {
+  border: 1px solid #383054;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 1px;
+  background: #08091d;
+  transition: background .2s, border-color .2s;
+  text-transform: uppercase;
+}
+.shop-runners button:hover, .shop-runners button[aria-pressed="true"] {
+  border-color: var(--runner);
+  background: radial-gradient(ellipse at bottom,color-mix(in srgb,var(--runner) 18%,#0d0d1e),#06061a);
+}
+.shop-runners .runner-sprite { width: 75px; }
+.shop-runners button[aria-pressed=true] .runner-sprite { filter: drop-shadow(0 0 10px color-mix(in srgb,var(--runner) 35%,transparent)); }
+.shop-runners strong { font: 800 clamp(9px,1.2vw,11px) var(--font-display); color: var(--runner); }
+.shop-runners span { display: flex; align-items: center; gap: 4px; font: 12px var(--font-mono); letter-spacing: .05em; }
+.shop-profile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.shop-profile .runner-platform { width: min(335px,100%); }
+.shop-description h3 { font: 900 clamp(18px,2.5vw,24px)/1.2 var(--font-display); color: var(--runner); text-transform: uppercase; }
+.shop-title { font: 12px/1.5 var(--font-mono); color: #adb3d5; }
+.shop-description strong { display: block; font: 800 11px var(--font-display); letter-spacing: .1em; margin-top: 18px; }
+.shop-description p { margin: 5px auto 0; font: 500 16px/1.24 var(--font-body); color: #bcc5e3; text-wrap: balance; }
+.shop-stats { width: 82%; }
+.shop-profile .equip-runner { min-width: 70%; }
+
+@media (max-width: 700px) {
+  .shop-layout { display: flex; flex-direction: column; gap: 16px; }
+  .shop-runners { gap: 6px; }
+  .shop-runners button { padding-block: 7px; gap: 3px; }
+  .shop-runners .runner-sprite { width: clamp(40px,7vh,62px); image-rendering: auto; }
+  .shop-runners strong { font-size: clamp(7px,2.04vw,10px); }
+  .shop-runners span { font-size: 10px; }
+  .shop-profile { display: grid; grid-template-columns: 1fr 1.25fr; text-align: left; gap: 12px; }
+  .shop-profile .runner-platform { width: 143%; margin-left: -21%; }
+  .shop-description h3 { font-size: 14px; }
+  .shop-title { display: none; }
+  .shop-description strong { margin-top: 8px; font-size: 9px; }
+  .shop-description p { font-size: 14px; margin-top: 3px; }
+  .shop-stats { width: 100%; }
+}
